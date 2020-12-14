@@ -16,9 +16,11 @@
 4. [Evaluation](https://github.com/alex31425/BDA696-MuTing/wiki/Home/_edit#evaluation) 
 5. [Analysis, Discussion and Future Work](https://github.com/alex31425/BDA696-MuTing/wiki/Home/_edit#analysis-discussion-and-future-work) 
 ## Introduction 
-Machine learning (ML) allows for the development of a predictive algorithm capable of imbibing historical data on a Major League Baseball (MLB) player to project the a game result by using baseball statistics which play an important role in building machine learning models for game result prediction. The approaches employed in this project fall under three 
 
-Classification[dataset](https://raw.githubusercontent.com/alex31425/BDA696-MuTing/master/img/df_final.csv)
+Statistics play an important role in baseball which makes comparisons between players on field performance easy, and these combined statistics can also evaluate each team overall performance for a given days. In this project, I used a historical dataset on a Major League Baseball (MLB) to derive meaningful insights into player and team performance and apply machine learning algorithms to project the a game result. This work analyzes the pitch and batter data with decision tree model, random forest model, K-Nearest model, Kernel SVM, and XGBoost model to study what factors would affect the teams’ performance.
+
+
+[dataset](https://raw.githubusercontent.com/alex31425/BDA696-MuTing/master/img/df_final.csv)
 ## Data Preparation
 ## Training and Feature Selection
 ## Evaluation
