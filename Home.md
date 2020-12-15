@@ -19,9 +19,16 @@
 
 Statistics play an important role in baseball which makes comparisons between players on field performance easy, and these combined statistics can also evaluate each team overall performance for a given days. In this project, I used a historical dataset on a Major League Baseball (MLB) to derive meaningful insights into player and team performance and apply machine learning algorithms to project the a game result. This work analyzes the pitch and batter data with decision tree model, random forest model, K-Nearest model, Kernel SVM, and XGBoost model to study what factors would affect the teams’ performance.
 
-
+[features](https://github.com/alex31425/BDA696-MuTing/wiki/Features)
 [dataset](https://raw.githubusercontent.com/alex31425/BDA696-MuTing/master/img/df_final.csv)
+
 ## Data Preparation
+
+[Data source:](https://teaching.mrsharky.com/sdsu_fall_2020_lecture03.html#/5) The  baseball database is for the years 2007-2012 and include information not only for batter and pitcher but also for game related data such as team results, pregame data, and box score. 
+
+Data preparation: Several temporary tables were created in order to generate final dataset table called data_final. The team_pitching_counts and pitcher_counts tables were joined by game_id and team_id to create team_pitching_count_c which is the master table for pitcher data.team_batting_counts team_pitching_count_c team_results boxscore We joined the data from Retrosheet and Baseball Savant together by game ID to extend each pitch data with the home plate umpire ID. We also removed consecutive game records from the data since consecutive games have different home umpires while sharing the same game ID. This resulted in a dataset with roughly 89 attributes and 842644 instances.
+
+
 ## Training and Feature Selection
 ## Evaluation
 ## Analysis, Discussion and Future Work
