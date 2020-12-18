@@ -12,9 +12,10 @@
 
 1. [Introduction](https://github.com/alex31425/BDA696-MuTing/wiki/Home/_edit#introduction)
 2. [Data Preparation](https://github.com/alex31425/BDA696-MuTing/wiki/Home/_edit#data-preparation) 
-3. [Training and Feature Selection](https://github.com/alex31425/BDA696-MuTing/wiki/Home/_edit#training-and-feature-selection)  
-4. [Evaluation](https://github.com/alex31425/BDA696-MuTing/wiki/Home/_edit#evaluation) 
-5. [Analysis, Discussion and Future Work](https://github.com/alex31425/BDA696-MuTing/wiki/Home/_edit#analysis-discussion-and-future-work) 
+3. [Exploratory data analysis](https://github.com/alex31425/BDA696-MuTing/wiki/Home/_edit#exploratory-data-analysis)
+4. [Training and Feature Selection](https://github.com/alex31425/BDA696-MuTing/wiki/Home/_edit#training-and-feature-selection)  
+5. [Evaluation](https://github.com/alex31425/BDA696-MuTing/wiki/Home/_edit#evaluation) 
+6. [Analysis, Discussion and Future Work](https://github.com/alex31425/BDA696-MuTing/wiki/Home/_edit#analysis-discussion-and-future-work) 
 ## Introduction 
 
 Statistics play an important role in baseball which makes comparisons between players on field performance easy, and these combined statistics can also evaluate each team overall performance for a given days. In this project, I used a historical dataset on a Major League Baseball (MLB) to derive meaningful insights into player and team performance and apply machine learning algorithms to project the a game result. This work analyzes the pitch and batter data with decision tree model, random forest model, K-Nearest model, Kernel SVM, and XGBoost model to study what factors would affect the teams’ performance.
@@ -29,8 +30,30 @@ Statistics play an important role in baseball which makes comparisons between pl
 * Missing values & Issues: Some attributes such as [Quality start](https://en.wikipedia.org/wiki/Quality_start) that may be good features that improve the accuracy for the models but no information provided for how many earned runs for one particular pitcher. The other issue is building features for bullpen pitchers. Usually, according one [study](https://fivethirtyeight.com/features/relievers-have-broken-baseball-we-have-a-plan-to-fix-it/), there are more than one relievers per team per game so if add this attribute to the master dataset, there could be more than one team involved in a particular game. One of the methods to fix it is to sum the number of bullpen pitchers before join it to the master table.
 Regarding the missing values, although there are tons of statistics to measure players' performance, not every statistics occurred every game. For example, [Intentional base on balls](https://en.wikipedia.org/wiki/Intentional_base_on_balls) or [Ground ball/fly ball ratio](https://en.wikipedia.org/wiki/Ground_ball/fly_ball_ratio) is not happened every single game so when SQL does the calculation if either denominator or numerator is 0, it will show N/A for that cell. Therefore, this issue can be fix by using fillna function, replace the N/A with 0.
 
-## Exploratory data analysis  
+## Exploratory data analysis 
+The features were split into continuous and categorical independent variable and the dataset becomes three sub-set : continuous & continuous , continuous & categorical, and categorical  & categorical in order to see the its correlation matrix. Since all features are continuous variables, there is only one correlation matrix shown below. By examining correlation matrix and Variance Inflation Factor (VIF), we can check if two or more independent variables are linearly related. If the correlation between variable is close to 1 or -1, these two variables have multicollinearity. If the color of the cell in correlation matrix is close to yellow, the higher the correlation ratio. we can see that these variables' correlation ratio is higher than 0.8. 
+['BABIP_diff',
+ 'HRH_diff',
+ 'ISO_diff',
+ 'SLG_diff',
+ 'OBP_diff',
+ 'OBS_diff',
+ 'RC_diff',
+ 'TB_diff',
+ 'TOB_diff',
+ 'P_GBFB_diff',
+ 'P_HR9_diff',
+ 'P_SIP_diff',
+ 'P_BB_diff']
+These variable could be dropped to see if this can help improve the accuracy of machine learning models.\
+\
+Next, 
+
+
+[Feature score matrix](https://github.com/alex31425/BDA696-MuTing/wiki/Features-list-&-Charts-Plots#comparison)
+![](https://github.com/alex31425/BDA696-MuTing/blob/master/img/win.png)
 ![](https://github.com/alex31425/BDA696-MuTing/blob/master/img/corrlation%20plot.png)
+
 
 ## Training and Feature Selection
 ## Evaluation
