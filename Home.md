@@ -13,6 +13,7 @@
 1. [Introduction](https://github.com/alex31425/BDA696-MuTing/wiki/Home/_edit#introduction)
 2. [Data Preparation](https://github.com/alex31425/BDA696-MuTing/wiki/Home/_edit#data-preparation) 
 3. [Exploratory data analysis](https://github.com/alex31425/BDA696-MuTing/wiki/Home/_edit#exploratory-data-analysis)
+4. [Machine Learning models](https://github.com/alex31425/BDA696-MuTing/wiki/Home/_edit#machine-learning-models)
 4. [Training and Feature Selection](https://github.com/alex31425/BDA696-MuTing/wiki/Home/_edit#training-and-feature-selection)  
 5. [Evaluation](https://github.com/alex31425/BDA696-MuTing/wiki/Home/_edit#evaluation) 
 6. [Analysis, Discussion and Future Work](https://github.com/alex31425/BDA696-MuTing/wiki/Home/_edit#analysis-discussion-and-future-work) 
@@ -47,15 +48,23 @@ The features were split into continuous and categorical independent variable and
  'P_BB_diff']
 These variable could be dropped to see if this can help improve the accuracy of machine learning models.\
 \
-Next, 
-
-
-[Feature score matrix](https://github.com/alex31425/BDA696-MuTing/wiki/Features-list-&-Charts-Plots#comparison)
+Next, I ran the regression model fitted summary for each feature to see their t and p value [(Feature score matrix)](https://github.com/alex31425/BDA696-MuTing/wiki/Features-list-&-Charts-Plots#comparison) and their distribution by see the distribution plot. T value is the calculated difference represented in units of standard error. The greater the magnitude of T, there is greater evidence that there is a significant difference. If the feature's t value is smaller than 2 and -2, these features could be dropped to see if the models' accuracy improve or not. \
+\
+In order to see how does each feature interact with the target variable, the MeanSquaredDiff-UnWeighted and MeanSquaredDiff-Weighted were calculated. Please see this page for [more information and formula](https://teaching.mrsharky.com/sdsu_fall_2020_lecture06.html#/6/0/6). Here is list of 
+ [MeanSquaredDiff-Weighted](https://github.com/alex31425/BDA696-MuTing/wiki/Features-list-&-Charts-Plots#comparison). In addition, all features were brute forced to check if new features would come up to better predict the target variable. There are total 592 combinations for all features and we could check if any of these combinations could be used by calculating both weighted and unweighted difference with mean of response. Here is the [detailed information for brute force](https://teaching.mrsharky.com/sdsu_fall_2020_lecture07.html#/13/2/6).
+ 
 ![](https://github.com/alex31425/BDA696-MuTing/blob/master/img/win.png)
 ![](https://github.com/alex31425/BDA696-MuTing/blob/master/img/corrlation%20plot.png)
 
+## Machine Learning models
+Before building machine learning models, It is important to prepare data prior to modeling. This may involve replacing missing values, scaling numerical values, and one hot encoding categorical data[ColumnTransformer](https://scikitlearn.org/stable/modules/generated/sklearn.compose.ColumnTransformer.html)
+
+
+
 
 ## Training and Feature Selection
+
+
 ## Evaluation
 [Comparative of different classification algorithms](https://github.com/alex31425/BDA696-MuTing/wiki/Features-list-&-Charts-Plots#comparison)
 ## Analysis, Discussion and Future Work
@@ -86,3 +95,4 @@ https://en.wikipedia.org/wiki/Baseball_statistics
 https://github.com/Netflix/Hystrix/wiki#how
 https://www.baseball-reference.com/bullpen/Baseball_statistics
 https://www.tablesgenerator.com/markdown_tables
+https://machinelearningmastery.com/columntransformer-for-numerical-and-categorical-data/
