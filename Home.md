@@ -2,8 +2,8 @@
 # BDA-696  Machine Learning Engineering for Predicting Major League Baseball Team Wins
 
 <div align="center">Mu-Ting Huang (mhuang7447@sdsu.edu)</div>
-<div align="center">San Diego State University </div>
-<div align="center">Big Data Analytics Program </div>
+<div align="center">San Diego State University</div>
+<div align="center">Big Data Analytics Program</div>
 
 ![](https://github.com/alex31425/BDA696-MuTing/blob/master/img/baseballimage.jpg)
 [Image source](https://www.techrepublic.com/article/throwing-a-fastball-how-the-minnesota-twins-are-using-machine-learning-to-analyze-mounds-of-data/)
@@ -14,7 +14,7 @@
 2. [Data Preparation](https://github.com/alex31425/BDA696-MuTing/wiki/Home/_edit#data-preparation) 
 3. [Exploratory data analysis](https://github.com/alex31425/BDA696-MuTing/wiki/Home/_edit#exploratory-data-analysis)
 4. [Machine Learning models](https://github.com/alex31425/BDA696-MuTing/wiki/Home/_edit#machine-learning-models)
-4. [Training and Feature Selection](https://github.com/alex31425/BDA696-MuTing/wiki/Home/_edit#training-and-feature-selection)  
+4. [Feature Selection](https://github.com/alex31425/BDA696-MuTing/wiki/Home/_edit#feature-selection)  
 5. [Evaluation](https://github.com/alex31425/BDA696-MuTing/wiki/Home/_edit#evaluation) 
 6. [Analysis, Discussion and Future Work](https://github.com/alex31425/BDA696-MuTing/wiki/Home/_edit#analysis-discussion-and-future-work) 
 ## Introduction 
@@ -60,44 +60,85 @@ In order to see how does each feature interact with the target variable, the Mea
 Before building machine learning models, it is important to prepare data prior to modeling. This may involve replacing missing values, scaling numerical values, and one hot encoding categorical data. Data transforms can be performed using the scikit-learn library; for example, the SimpleImputer class can be used to replace missing values, the MinMaxScaler class can be used to scale numerical values, and the OneHotEncoder can be used to encode categorical variables. The [ColumnTransformer](https://scikit-learn.org/stable/modules/generated/sklearn.compose.ColumnTransformer.html) is a class in the scikit-learn Python machine learning library that allows you to apply data preparation transforms. The categorical and numerical columns is first being identified and then use ColumnTransformer to transfer data. Second, use [sklearn.model_selection train_test_split](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html) to split arrays into train and test subsets. We are ready to build the machine learning models. Here are the models I am going to train and test the data.
  
 * [Decision Tree Classifier](https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeClassifier.html#sklearn.tree.DecisionTreeClassifier) \
-Decision tree algorithms work by constructing a “tree.” A decision tree is a supervised machine learning algorithm that can be used for both classification and regression problems. A decision tree is simply a series of sequential decisions made to reach a specific result. Decision trees over other machine learning algorithms is how easy they make it to visualize data. 
+Decision tree algorithms work by constructing a “tree.” A decision tree is a supervised machine learning algorithm that can be used for both classification and regression problems. A decision tree is simply a series of sequential decisions made to reach a specific result. Decision trees over other machine learning algorithms is how easy they make it to visualize data.\
+As you can see below Confusion Matrix, the accuracy rate is round 50%
+
+![](https://github.com/alex31425/BDA696-MuTing/blob/master/img/CM%20DT.png)
+
+
 * [Random Forest Classifier](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestClassifier.html)\
-Random Forest is a tree-based algorithm that randomly creates decision trees. The random forest then combines the results of each random tree to generate the final output. Random forests are commonly reported to have higher accuracy than other learning algorithms.
+Random Forest is a tree-based algorithm that randomly creates decision trees. The random forest then combines the results of each random tree to generate the final output. Random forests are commonly reported to have higher accuracy than other learning algorithms.\
+The accuracy rate increased a little to 51% for the Random Forest model.
+
+![](https://github.com/alex31425/BDA696-MuTing/blob/master/img/CM%20RF.png)
+
+
 * [XGBoost](https://xgboost.readthedocs.io/en/latest/)\
-XGBoost is termed as Extreme Gradient Boosting algorithm works by boosting trees and makes use of a gradient descent algorithm which is the reason that it is called Gradient Boosting. XGBoost uses a continuous score assigned to each leaf which is summed up and provides the final prediction. This allows the algorithm to sequentially grow the trees and learn from previous iterations. The whole idea is to correct the previous mistake done by the model, learn from it and its next step improves the performance. The previous results are rectified, and performance is enhanced.
+XGBoost is termed as Extreme Gradient Boosting algorithm works by boosting trees and makes use of a gradient descent algorithm which is the reason that it is called Gradient Boosting. XGBoost uses a continuous score assigned to each leaf which is summed up and provides the final prediction. This allows the algorithm to sequentially grow the trees and learn from previous iterations. The whole idea is to correct the previous mistake done by the model, learn from it and its next step improves the performance. The previous results are rectified, and performance is enhanced.\
+The accuracy rate hovered over 50% for the XGBoost model.
+
+### Confusion Matrix XGBoost
+![](https://github.com/alex31425/BDA696-MuTing/blob/master/img/CM%20XGB.png)
+
 * [KNeighbors Classifier](https://scikit-learn.org/stable/modules/generated/sklearn.neighbors.KNeighborsClassifier.html)\
-k-nearest neighbors algorithm (KNN) can be used for classification and regression problems. The KNN algorithm assumes similar things are near to each other. In other words, it assumes the similarity between the test data and training data and put the test data into the category that is most similar to the available categories.
+k-nearest neighbors algorithm (KNN) can be used for classification and regression problems. The KNN algorithm assumes similar things are near to each other. In other words, it assumes the similarity between the test data and training data and put the test data into the category that is most similar to the available categories.\
+The accuracy rate (53%) for the KNeighbors model is the highest among these models. 
+
+### Confusion Matrix KNN
+![](https://github.com/alex31425/BDA696-MuTing/blob/master/img/CM%20KN.png)
+
 * [Support Vector Machines](https://scikit-learn.org/stable/modules/svm.html)\
-Support Vector Machines (SVM) is a learning algorithms that analyze data for classification and regression analysis.Support Vector Machines outputs an optimal line of separation between the classes based on the training data served as input. This line of separation is called a hyperplane in a multi dimensional environment. 
+Support Vector Machines (SVM) is a learning algorithms that analyze data for classification and regression analysis.Support Vector Machines outputs an optimal line of separation between the classes based on the training data served as input. This line of separation is called a hyperplane in a multi dimensional environment.\
+The Support Vector also got The highest accuracy rate (53%). 
+
+### Confusion Matrix SVM
+![](https://github.com/alex31425/BDA696-MuTing/blob/master/img/CM%20SVM.png)
 
 
 
 
+## Feature Selection
 
-## Training and Feature Selection
+### Measure metrics used on Feature selection
+* Correlation ratio
+	 
+Correlation ratio is a coefficient of nonlinear association, which indicates the relationship between each variable in a dataset and ranges between 1 and -1. A correlation of 1 shows a perfect positive correlation. One the other hand, if the correlation between two variables is -1, these two variables have perfect negative correlation. 
+* VIF
+
+Variance inflation factor measures if there is a multicollinearity in regression analysis, indicating the increase in the variance of a regression coefficient as a result of collinearity. Variance inflation factor is the quotient of the variance in a model with multiple terms by the variance of a model with one term alone and calculated as: 1/ (1-R2)
+Rules for identifying collinearity using VIF technique :
+
+    1.If all values of VIF are near 1 indicates no collinearity between the predictor variables
+    2.VIF of >1 to 5 indicates moderate collinearity
+    3.VIF of >5 indicates serious collinearity
+
+* Feature importance score
+
+Feature importance Feature importance refers to techniques that assign a score to input features based on how useful they are at predicting a target variable.
+
+* T-value, and MeanSquaredDiff, and brute force method
 
 
-## Evaluation
-[Comparative of different classification algorithms](https://github.com/alex31425/BDA696-MuTing/wiki/Features-list-&-Charts-Plots#comparison)
-## Analysis, Discussion and Future Work
 ### XGBoost feature importance
 ![](https://github.com/alex31425/BDA696-MuTing/blob/master/img/FI%20XGB.png)
 ### Decision tree feature importance
 ![](https://github.com/alex31425/BDA696-MuTing/blob/master/img/FI%20DT.png)
 ### Random Forest feature importance
 ![](https://github.com/alex31425/BDA696-MuTing/blob/master/img/FI%20Random.png)
+
+## Evaluation
+[Comparative of different classification algorithms](https://github.com/alex31425/BDA696-MuTing/wiki/Features-list-&-Charts-Plots#comparison)
+## Analysis, Discussion and Future Work
+
+
+
 ### Plot
 ![](https://github.com/alex31425/BDA696-MuTing/blob/master/img/Comparative%20of%20different%20classification%20algorithms.png)
-### Confusion Matrix Decision tree
-![](https://github.com/alex31425/BDA696-MuTing/blob/master/img/CM%20DT.png)
-### Confusion Matrix KNN
-![](https://github.com/alex31425/BDA696-MuTing/blob/master/img/CM%20KN.png)
-### Confusion Matrix Random Forest
-![](https://github.com/alex31425/BDA696-MuTing/blob/master/img/CM%20RF.png)
-### Confusion Matrix SVM
-![](https://github.com/alex31425/BDA696-MuTing/blob/master/img/CM%20SVM.png)
-### Confusion Matrix XGBoost
-![](https://github.com/alex31425/BDA696-MuTing/blob/master/img/CM%20XGB.png)
+
+
+
+
+
 http://www.users.miamioh.edu/stephamd/papers/Baseball_Machine_Learning.pdf
 https://digitalcommons.calpoly.edu/cgi/viewcontent.cgi?article=1310&context=cpesp
 http://users.eecs.northwestern.edu/~syt3996/ml-final/final-report.html
