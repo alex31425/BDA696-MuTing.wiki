@@ -14,7 +14,8 @@
 2. [Data Preparation](https://github.com/alex31425/BDA696-MuTing/wiki/Home/_edit#data-preparation) 
 3. [Exploratory data analysis](https://github.com/alex31425/BDA696-MuTing/wiki/Home/_edit#exploratory-data-analysis)
 4. [Machine Learning models](https://github.com/alex31425/BDA696-MuTing/wiki/Home/_edit#machine-learning-models)
-5. [Feature Selection](https://github.com/alex31425/BDA696-MuTing/wiki/Home/_edit#feature-selection)  
+5. [Feature Selection](https://github.com/alex31425/BDA696-MuTing/wiki/Home/_edit#feature-selection) 
+6. [Development with docker and docker compose](https://github.com/alex31425/BDA696-MuTing/wiki/Home/_edit#development-with-docker-and-docker-compose) 
 6. [Analysis, Discussion and Future Work](https://github.com/alex31425/BDA696-MuTing/wiki/Home/_edit#analysis-discussion-and-future-work) 
 ## Introduction 
 
@@ -128,6 +129,15 @@ Feature importance Feature importance refers to techniques that assign a score t
 
 This link shows a summary table : [Comparative of different classification algorithms](https://github.com/alex31425/BDA696-MuTing/wiki/Features-list-&-Charts-Plots#comparison) and used [nlargest](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.nlargest.html) to filter the features and then found that MSDw value larger than 0.5 [feature list](https://github.com/alex31425/BDA696-MuTing/wiki/Features-list-%26-Charts-Plots/_edit#final-feature) has the most average accuracy rate increased (0.01). This dose not improve our model accuracy much. More works can be done to improve the model accuracy such as add more features and [Cross-Validation](https://scikit-learn.org/stable/modules/cross_validation.html) for model evaluation.      
 
+## Development with Docker and docker-compose
+This project is reproducible. 
+* Install [MariaDB](https://mariadb.com/kb/en/getting-installing-and-upgrading-mariadb/), [Docker Engine](https://docs.docker.com/engine/install/), and [Docker Compose](https://docs.docker.com/compose/install/)
+* Clone the repository `git clone https://github.com/alex31425/BDA696-MuTing.git` and download the [database](https://teaching.mrsharky.com/sdsu_fall_2020_lecture03.html#/5)
+* Rename the BDA696 Final folder to docker-build and open final.py to change SQL password and username `sql.connect(host = 'db',user="YOURUSERNAME", password="YOURPASSWORD", database="baseball") `
+* Build the Docker `docker-compose build` to set up the environment
+* Run the Docker `docker-compose up` and it will take approximately half to one hours to run and output files 
+* The outputs will be saved in the 'results' folder
+
 
 ## Analysis, Discussion and Future Work
 
@@ -149,3 +159,6 @@ We also can use correlation ratio between target and attribute to measure if any
 * https://www.baseball-reference.com/bullpen/Baseball_statistics
 * https://www.tablesgenerator.com/markdown_tables
 * https://machinelearningmastery.com/columntransformer-for-numerical-and-categorical-data/
+* https://machinelearningmastery.com/columntransformer-for-numerical-and-categorical-data/
+* https://machinelearningmastery.com/feature-selection-with-numerical-input-data/
+* https://machinelearningmastery.com/repeated-k-fold-cross-validation-with-python/
