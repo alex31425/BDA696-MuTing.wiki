@@ -30,7 +30,8 @@ Statistics play an important role in baseball which makes comparisons between pl
 * Data preparation: Several temporary tables were created in order to generate final dataset table called data_final. The team_pitching_counts and pitcher_counts tables were joined by game_id and team_id to create team_pitching_count_c which is the master table for pitcher The team_count_all table was created by joining team_batting_counts, team_pitching_count_c, team_results, and boxscore tables. Then, the roll_200_day is to store the baseball statistics for the features. The data_final table [(dataset)](https://raw.githubusercontent.com/alex31425/BDA696-MuTing/master/img/df_final.csv) is the master table for each features which resulted in a dataset with 40 attributes (35 [features](https://github.com/alex31425/BDA696-MuTing/wiki/Features-list-&-Charts-Plots#feature-list) and 5 attributes for joining table and reference) and 16188 instances. In addition, in order to separate the batter and pitcher features, for each feature of pitcher, the column name is changed by using SQL change column function.   
 
 * Missing values & Issues: Some attributes such as [Quality start](https://en.wikipedia.org/wiki/Quality_start) that may be good features that improve the accuracy for the models but no information provided for how many earned runs for one particular pitcher. The other issue is building features for bullpen pitchers. Usually, according one [study](https://fivethirtyeight.com/features/relievers-have-broken-baseball-we-have-a-plan-to-fix-it/), there are more than one relievers per team per game so if add this attribute to the master dataset, there could be more than one team involved in a particular game. One of the methods to fix it is to sum the number of bullpen pitchers before join it to the master table.
-Regarding the missing values, although there are tons of statistics to measure players' performance, not every statistics occurred every game. For example, [Intentional base on balls](https://en.wikipedia.org/wiki/Intentional_base_on_balls) or [Ground ball/fly ball ratio](https://en.wikipedia.org/wiki/Ground_ball/fly_ball_ratio) is not happened every single game so when SQL does the calculation if either denominator or numerator is 0, it will show N/A for that cell. Therefore, this issue can be fix by using fillna function, replace the N/A with 0.
+Regarding the missing values, although there are tons of statistics to measure players' performance, not every statistics occurred every game. For example, [Intentional base on balls](https://en.wikipedia.org/wiki/Intentional_base_on_balls) or [Ground ball/fly ball ratio](https://en.wikipedia.org/wiki/Ground_ball/fly_ball_ratio) is not happened every single game so when SQL does the calculation if either denominator or numerator is 0, it will show N/A for that cell. Therefore, this issue can be fix by using fillna function, replace the N/A with 0.\
+[Back to the top](https://github.com/alex31425/BDA696-MuTing/wiki/Home/_edit#introduction)
 
 ## Exploratory data analysis 
 The features were split into continuous and categorical independent variable and the dataset becomes three sub-set : continuous & continuous , continuous & categorical, and categorical  & categorical in order to see the its correlation matrix. Since all features are continuous variables, there is only one correlation matrix shown below. By examining correlation matrix and Variance Inflation Factor (VIF), we can check if two or more independent variables are linearly related. If the correlation between variable is close to 1 or -1, these two variables have multicollinearity. If the color of the cell in correlation matrix is close to yellow, the higher the correlation ratio. we can see that these variables' correlation ratio is higher than 0.8. 
@@ -55,7 +56,8 @@ In order to see how does each feature interact with the target variable, the Mea
  [MeanSquaredDiff-Weighted](https://github.com/alex31425/BDA696-MuTing/wiki/Features-list-&-Charts-Plots#comparison). In addition, all features were brute forced to check if new features would come up to better predict the target variable. There are total 592 combinations for all features and we could check if any of these combinations could be used by calculating both weighted and unweighted difference with mean of response. Here is the [detailed information for brute force](https://teaching.mrsharky.com/sdsu_fall_2020_lecture07.html#/13/2/6).
 
 ![](https://github.com/alex31425/BDA696-MuTing/blob/master/img/win.png)
-![](https://github.com/alex31425/BDA696-MuTing/blob/master/img/corrlation%20plot.png)
+![](https://github.com/alex31425/BDA696-MuTing/blob/master/img/corrlation%20plot.png)\
+[Back to the top](https://github.com/alex31425/BDA696-MuTing/wiki/Home/_edit#introduction)
 
 ## Machine Learning models
 Before building machine learning models, it is important to prepare data prior to modeling. This may involve replacing missing values, scaling numerical values, and one hot encoding categorical data. Data transforms can be performed using the scikit-learn library; for example, the SimpleImputer class can be used to replace missing values, the MinMaxScaler class can be used to scale numerical values, and the OneHotEncoder can be used to encode categorical variables. The [ColumnTransformer](https://scikit-learn.org/stable/modules/generated/sklearn.compose.ColumnTransformer.html) is a class in the scikit-learn Python machine learning library that allows you to apply data preparation transforms. The categorical and numerical columns is first being identified and then use ColumnTransformer to transfer data. Second, use [sklearn.model_selection train_test_split](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html) to split arrays into train and test subsets. We are ready to build the machine learning models. Here are the models I am going to train and test the data.
@@ -96,7 +98,8 @@ The Support Vector also got The highest accuracy rate (53%).
 ![](https://github.com/alex31425/BDA696-MuTing/blob/master/img/CM%20SVM.png)
 
 ### Plot
-![](https://github.com/alex31425/BDA696-MuTing/blob/master/img/Comparative%20of%20different%20classification%20algorithms.png)
+![](https://github.com/alex31425/BDA696-MuTing/blob/master/img/Comparative%20of%20different%20classification%20algorithms.png)\
+[Back to the top](https://github.com/alex31425/BDA696-MuTing/wiki/Home/_edit#introduction)
 
 
 ## Feature Selection
@@ -128,7 +131,8 @@ Feature importance Feature importance refers to techniques that assign a score t
 ### Random Forest feature importance
 ![](https://github.com/alex31425/BDA696-MuTing/blob/master/img/FI%20Random.png)
 
-This link shows a summary table : [Comparative of different classification algorithms](https://github.com/alex31425/BDA696-MuTing/wiki/Features-list-&-Charts-Plots#comparison) and used [nlargest](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.nlargest.html) to filter the features and then found that MSDw value larger than 0.5 [feature list](https://github.com/alex31425/BDA696-MuTing/wiki/Features-list-%26-Charts-Plots/_edit#final-feature) has the most average accuracy rate increased (0.01). This dose not improve our model accuracy much. More works can be done to improve the model accuracy such as add more features and [Cross-Validation](https://scikit-learn.org/stable/modules/cross_validation.html) for model evaluation.      
+This link shows a summary table : [Comparative of different classification algorithms](https://github.com/alex31425/BDA696-MuTing/wiki/Features-list-&-Charts-Plots#comparison) and used [nlargest](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.nlargest.html) to filter the features and then found that MSDw value larger than 0.5 [feature list](https://github.com/alex31425/BDA696-MuTing/wiki/Features-list-%26-Charts-Plots/_edit#final-feature) has the most average accuracy rate increased (0.01). This dose not improve our model accuracy much. More works can be done to improve the model accuracy such as add more features and [Cross-Validation](https://scikit-learn.org/stable/modules/cross_validation.html) for model evaluation.\     
+[Back to the top](https://github.com/alex31425/BDA696-MuTing/wiki/Home/_edit#introduction)
 
 ## Development with Docker and docker-compose
 This project is reproducible. 
@@ -137,8 +141,8 @@ This project is reproducible.
 * Rename the BDA696 Final folder to docker-build and open final.py to change SQL password and username `sql.connect(host = 'db',user="YOURUSERNAME", password="YOURPASSWORD", database="baseball") `
 * Build the Docker `docker-compose build` to set up the environment
 * Run the Docker `docker-compose up` and it will take approximately half to one hours to run and output files 
-* The outputs will be saved in the 'results' folder
-
+* The outputs will be saved in the 'results' folder\
+[Back to the top](https://github.com/alex31425/BDA696-MuTing/wiki/Home/_edit#introduction)
 
 ## Analysis, Discussion and Future Work
 
@@ -149,8 +153,8 @@ which could be good features to improve model accuracy. Due to time constraints,
 \
 There are many tools that we can use to determine if the attribute is good at predicting the target variable. I listed a few tools such as correlation ratio, VIF, MSE and feature importance score. For this project, I also can combine the scores generated by these tools to have different feature combinations and test which combination has the highest model accuracy. This [article](https://machinelearningmastery.com/feature-selection-with-numerical-input-data/) shows how to perform feature selection and may improve model accuracy by using the methods in that article.\
 \
-I also can use correlation ratio between target and attribute to measure if any attributes are there that have high positive relationship with the target attribute which we can keep them to improve the model’s performance, on the other hand, we can drop the negative correlation ratio, making sure every attribute in the dataset has improved the accuracy of the models.
-
+I also can use correlation ratio between target and attribute to measure if any attributes are there that have high positive relationship with the target attribute which we can keep them to improve the model’s performance, on the other hand, we can drop the negative correlation ratio, making sure every attribute in the dataset has improved the accuracy of the models.\
+[Back to the top](https://github.com/alex31425/BDA696-MuTing/wiki/Home/_edit#introduction)
 ## Reference
 
 * http://www.users.miamioh.edu/stephamd/papers/Baseball_Machine_Learning.pdf
