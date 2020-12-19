@@ -16,7 +16,8 @@
 4. [Machine Learning models](https://github.com/alex31425/BDA696-MuTing/wiki/Home/_edit#machine-learning-models)
 5. [Feature Selection](https://github.com/alex31425/BDA696-MuTing/wiki/Home/_edit#feature-selection) 
 6. [Development with docker and docker compose](https://github.com/alex31425/BDA696-MuTing/wiki/Home/_edit#development-with-docker-and-docker-compose) 
-6. [Analysis, Discussion and Future Work](https://github.com/alex31425/BDA696-MuTing/wiki/Home/_edit#analysis-discussion-and-future-work) 
+7. [Analysis, Discussion and Future Work](https://github.com/alex31425/BDA696-MuTing/wiki/Home/_edit#analysis-discussion-and-future-work) 
+8. [Reference](https://github.com/alex31425/BDA696-MuTing/wiki/Home/_edit#reference)
 ## Introduction 
 
 Statistics play an important role in baseball which makes comparisons between players on field performance easy, and these combined statistics can also evaluate each team overall performance for a given days. In this project, I used a historical dataset on a Major League Baseball (MLB) to derive meaningful insights into player and team performance and apply machine learning algorithms to project the a game result. This work analyzes the pitch and batter data with decision tree model, random forest model, K-Nearest model, Kernel SVM, and XGBoost model to study what factors would affect the teams’ performance.
