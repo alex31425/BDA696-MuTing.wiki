@@ -84,3 +84,25 @@
 | 31 	| P_DP_diff 	| continuous 	| 0.01918 	| 0.02089 	| 0.032469999 	| -0.599128 	| 2.504499389 	| 0 	|
 | 33 	| P_BB_diff 	| continuous 	| 0.03268 	| 0.03185 	| 0.03018 	| -4.40608 	| 502.7151312 	| 0 	|
 | 30 	| P_WHIP_diff 	| continuous 	| 0.02914 	| 0.0313 	| 0.025900001 	| -5.183172 	| 796.1256684 	| 0 	|
+
+## Final feature
+| Feature     	|
+|-------------	|
+| GBFB_diff   	|
+| HBP_diff    	|
+| HR_diff     	|
+| HRH_diff    	|
+| IBB_diff    	|
+| SF_diff     	|
+| SB_diff     	|
+| SFSB_diff   	|
+| DP_diff     	|
+| E_diff      	|
+| P_BBP_diff  	|
+| P_DICE_diff 	|
+| P_ERA       	|
+| P_GBFB_diff 	|
+| P_HBP_diff  	|
+| P_HR_diff   	|
+| P_HR9_diff  	|
+| P_DP_diff   	|
