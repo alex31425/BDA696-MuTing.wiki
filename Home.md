@@ -136,6 +136,7 @@ This link shows a summary table : [Comparative of different classification algor
 
 ## Development with Docker and docker-compose
 This project is reproducible. 
+* [Windows Subsystem for Linux Installation](https://docs.microsoft.com/en-us/windows/wsl/install-win10#manual-installation-steps)
 * Install [MariaDB](https://mariadb.com/kb/en/getting-installing-and-upgrading-mariadb/), [Docker Engine](https://docs.docker.com/engine/install/), and [Docker Compose](https://docs.docker.com/compose/install/)
 * Clone the repository `git clone https://github.com/alex31425/BDA696-MuTing.git` and download the [database](https://teaching.mrsharky.com/sdsu_fall_2020_lecture03.html#/5)
 * Rename the BDA696 Final folder to docker-build and open final.py to change SQL password and username `sql.connect(host = 'db',user="YOURUSERNAME", password="YOURPASSWORD", database="baseball") `. Also the username and password in SQLBASH.sh `mysql -h db -p"YOURPASSWORD" -u "YOURUSERNAME"-e`
