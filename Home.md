@@ -140,7 +140,7 @@ This project is reproducible.
 * Clone the repository `git clone https://github.com/alex31425/BDA696-MuTing.git` and download the [database](https://teaching.mrsharky.com/sdsu_fall_2020_lecture03.html#/5)
 * Rename the BDA696 Final folder to docker-build and open final.py to change SQL password and username `sql.connect(host = 'db',user="YOURUSERNAME", password="YOURPASSWORD", database="baseball") `. Also the username and password in SQLBASH.sh `mysql -h db -p"YOURPASSWORD" -u "YOURUSERNAME"-e`
 * Build the Docker `docker-compose build` to set up the environment
-* Run the Docker `docker-compose up` and it will take approximately half to one hours to run and output files 
+* Run the Docker `docker-compose up` and it will take approximately two hours to run and output files 
 * The outputs will be saved in the 'results' folder\
 [Back to the top](https://github.com/alex31425/BDA696-MuTing/wiki/Home/_edit#introduction)
 
